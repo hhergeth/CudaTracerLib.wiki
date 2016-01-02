@@ -14,7 +14,7 @@ The general layout of the source code is based on the following directories:
 
 
 #### Prefix
-In the host side overview shown above it is clearly visible that polymorphism would be a useful concept for such an implementation. Due to technical neccessities CUDA does not support creating virtual classes on the host and copying them to the device. To circumvent this issue a small helper class `CudaVirtualAggregate` is used to store classes with virtual functions. For the user of the library this adds the small inconvenience that it is not possible to create new objects like the following:
+In the host side overview shown above it is clearly visible that polymorphism would be a useful concept for such an implementation. Due to technical necessities CUDA does not support creating virtual classes on the host and copying them to the device. To circumvent this issue a small helper class `CudaVirtualAggregate` is used to store classes with virtual functions. For the user of the library this adds the small inconvenience that it is not possible to create new objects like the following:
 ```c++
 new PerspectiveSensor(fov)
 ```
@@ -37,18 +37,18 @@ Sensor camera = CreateAggregate<Sensor>(PerspectiveSensor(width, height, fov));
 DynamicScene scene(&camera, SceneInitData::CreateForScene(10, 10, 1000), &fManager);
 ```
 There are other parts of the library which do not need a scene object but still the static initialization!
-The `SceneInitData` object describes the size of the scene about to be created, so enough storage is allocated on the gpu. The pointer to `fManager` is an object which implements `IFileManager` telling the scene where to store temporary compiled mesh objects and textures.
+The `SceneInitData` object describes the size of the scene about to be created, so enough storage is allocated on the GPU. The pointer to `fManager` is an object which implements `IFileManager` telling the scene where to store temporary compiled mesh objects and textures.
 
 ## Extending the library
 ![alt text](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/DeviceLayout-page-001.jpg "Device Side Class Overview")
 
 ### Tracing some rays!
-Before tracing any rays the kernel module has to be intialized with:
+Before tracing any rays the kernel module has to be initialized with:
 ```c++
 void k_INITIALIZE(DynamicScene* a_Scene, const CudaRNGBuffer& a_RngBuf);
 ```
-The second parameter is a reference to a buffer of random number genderators,  TracerBase provides one for convenience.
-Now ``traceRay`` can be used to trace rays through the scene and obtain TraceResults. The  diagram above shows what can be done with such a result. DifferentialGeometry describes the geometry at the intersection, and BSDFSamplingRecord is neccessary to sample `BSDF` objcets. Doing algorithmic development the class ``KernelDynamicScene`` is helpful, it provides  all sampling strategies which commonly occur during Monte Carlo ray tracing.
+The second parameter is a reference to a buffer of random number generators,  TracerBase provides one for convenience.
+Now ``traceRay`` can be used to trace rays through the scene and obtain TraceResults. The  diagram above shows what can be done with such a result. DifferentialGeometry describes the geometry at the intersection, and BSDFSamplingRecord is necessary to sample `BSDF` objects. Doing algorithmic development the class ``KernelDynamicScene`` is helpful, it provides  all sampling strategies which commonly occur during Monte Carlo ray tracing.
 
 ### Custom Integrators
 It is easily possible to implement custom integrators by deriving from 
@@ -73,15 +73,15 @@ void Debug(Image* I, const Vec2i& p);
 ```
 and use the host debugger to figure out what is going on.
 
-Note of caution: On Windows one must link against **ALL** seperate `*.cu.obj` object files from the original library. Without doing that, the CUDA linker will not be able to link device functions.
+Note of caution: On Windows one must link against **ALL** separate `*.cu.obj` object files from the original library. Without doing that, the CUDA linker will not be able to link device functions.
 
 A complete example of how to use the library can be found in the wiki.
 
 # Issues and Notes
 
 Here are some notes about the code and its issues:
-- [Here](http://stackoverflow.com/a/21472159/1715849) it is stated that CUDA does not allow to use _an object of a class derived from virtual base classes_ in a device function. This has probably to do with the memory layout of objects with virtual functions. This library currently operates on the assumption that doing so is acceptable as long as no virtual functions are used. It will take a considerable amount of time to correctly solve this problem. [Side note: when using multiple inheritence this will no longer work, due to mismatching host/device class layouts]
+- [Here](http://stackoverflow.com/a/21472159/1715849) it is stated that CUDA does not allow to use _an object of a class derived from virtual base classes_ in a device function. This has probably to do with the memory layout of objects with virtual functions. This library currently operates on the assumption that doing so is acceptable as long as no virtual functions are used. It will take a considerable amount of time to correctly solve this problem. [Side note: when using multiple inheritance this will no longer work, due to mismatching host/device class layouts]
 - `size_t` vs `unsigned int`: In some places `size_t` is used while in others `unsigned int` is used. This mistake was made at the start of the project, but is actually harder to fix than one might assume because of performance considerations for the GPU.
 - Memory management is not done consistently. While CUDA_FREE provides some debug info on where the memory is kept, it would have been wiser to use some memory classes to keep track of copies of the same data on the host and device.
 - The Buffer module is not `const` correct, there is no notion of `const` iterators and all methods return normal references.
-- Constructors are commonly ignored, e.g. the buffer classes use `malloc` instead of `new` to avoid making guarantees about using the constructor. The problem here is that due to technical necesseties CUDA does not allow constructors on symbolic variables which are used extensivly.
+- Constructors are commonly ignored, e.g. the buffer classes use `malloc` instead of `new` to avoid making guarantees about using the constructor. The problem here is that due to technical necessities CUDA does not allow constructors on symbolic variables which are used extensively.
