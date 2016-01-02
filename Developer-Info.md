@@ -5,12 +5,12 @@
 
 The general layout of the source code is based on the following directories:
 
-- ROOT: CUDA memory manager, base classes for pseudo virtual classes in CUDA
-- Math: Linear algebra math classes as well as sampling functions and function integrators
-- Base: General purpose classes like timing, fixed size strings, high performance file streams and random number generators
-- Engine: BSDFs, Emitters, Sensors, Image filters, Textures and all other basic components a rendering algorithm needs
-- Kernel: Ray tracing operations, buffer management on CPU and GPU
-- Integrators: Rendering algorithms listed above, some ported to "Wavefront Path Tracing" for efficiency on the GPU
+- `ROOT`: CUDA memory manager, base classes for pseudo virtual classes in CUDA
+- `Math`: Linear algebra math classes as well as sampling functions and function integrators
+- `Base`: General purpose classes like timing, fixed size strings, high performance file streams and random number generators
+- `Engine`: BSDFs, Emitters, Sensors, Image filters, Textures and all other basic components a rendering algorithm needs
+- `Kernel`: Ray tracing operations, buffer management on CPU and GPU
+- `Integrators`: All rendering algorithms, some ported to "Wavefront Path Tracing" for efficiency on the GPU
 
 
 #### Prefix
