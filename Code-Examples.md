@@ -1,6 +1,6 @@
 ## Host Example
 
-Initializing the library and creating a scene is done like this
+Initializing the library and creating a scene is done like this:
 
 ``` c++
 	const int width = 1024, height = 1024;
@@ -14,7 +14,7 @@ Initializing the library and creating a scene is done like this
 	DynamicScene scene(&camera, SceneInitData::CreateForScene(10, 10, 1000), &fManager);
 ```
 
-Objects can be loaded and positioned like this
+Objects can be loaded and positioned like this:
 ``` c++
 	{
 		auto ground = scene.CreateNode(data_path + "plane2.obj");
@@ -44,7 +44,7 @@ Objects can be loaded and positioned like this
 	}
 ```
 
-Finishing the scene setup this adds a light, volume and positions the camera
+Finishing the scene setup, this adds a light, volume and positions the camera:
 ``` c++
 	auto light = scene.CreateLight(SpotLight(Vec3f(5, 10, 0), Vec3f(0, 5, 0), Spectrum(1000), 10, 10));
 
@@ -61,7 +61,7 @@ Finishing the scene setup this adds a light, volume and positions the camera
 	scene.setEnvironementMap(Spectrum(1), "envmap.exr");
 ```
 
-Lastly a tracer needs to be constructed for rendering images
+Lastly, a tracer needs to be constructed for rendering images:
 ``` c++
 	//this constructor allocates sufficient storage for pixel values on host and device.
 	//other constructors can use opengl or D3D textures for real-time rendering
@@ -86,7 +86,7 @@ Lastly a tracer needs to be constructed for rendering images
 	outImage.WriteDisplayImage("result.jpg", "");
 ```
 
-For completeness here is the SimpleFileManager referenced above. The library compiles meshes into a simple binary format which holds BVH instances for faster loading times. This FileManager simply stores them in a sub directory.
+For completeness, here is the SimpleFileManager referenced above. The library compiles meshes into a simple binary format which holds BVH instances for faster loading times. This FileManager simply stores them in a sub directory.
 ``` c++
 const std::string data_path = "Data/";
 class SimpleFileManager : public IFileManager
@@ -109,7 +109,7 @@ public:
 
 ## Device Example
 
-As discussed a simple tracer only needs to override RenderBlock like this
+As discussed a simple tracer only needs to override RenderBlock like this:
 ``` c++
 class ExampleTracer : public Tracer<true, true>
 {
@@ -124,7 +124,7 @@ protected:
 };
 ```
 
-Implement the following in a ``*.cu`` file to use CUDA
+Implement the following in a ``*.cu`` file to use CUDA:
 ``` c++
 CUDA_FUNC_IN Spectrum ComputePixel(const Ray& r, CudaRNG& rng)
 {
@@ -183,7 +183,7 @@ void ExampleTracer::RenderBlock(Image* I, int x, int y, int blockW, int blockH)
 }
 ```
 
-Splitting the code into multiple functions like this enables one to do simple debugging
+Splitting the code into multiple functions like this enables one to do simple debugging:
 ``` c++
 void ExampleTracer::Debug(Image* I, const Vec2i& pixel)
 {
