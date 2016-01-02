@@ -42,8 +42,6 @@ Jarsoz's 1D beam beam radiance estimate|  **Vertex Connection and Merging**
 :-------------------------:|:-------------------------:
 A simple scene for the old **Path Tracer**  |  Jarsoz's beam radiance estimate
 
-The left image also shows **Parallax Occlusion Mapping** which is quite effective with high sample counts. The right image had a render time of more than 5 minutes.
-
 [<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadSponza_20151203_115909_BDPT.jpg" width="886">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadSponza_20151203_115909_BDPT.jpg)
 
 The Crytek Sponza Auditorium rendered with **Bidirectional Path Tracing** in about 8 minutes.
@@ -68,4 +66,6 @@ Tons of dynamic objects in a single scene (each tank = ~40 meshes)  |  Deformabl
 
 All of these were rendered in about 15 minutes at a resolution of 2000² pixels.
 
-For the Doom 3 model with about 3000 triangles, the time for rebuilding the BVH is in the order of 3ms. Suprisingly, the "Tiger 2 in the ball pit" scene with about 600 meshes is significantly slower at 10ms. 
+For the Doom 3 model with about 3000 triangles, the time for rebuilding the BVH is in the order of 3ms. Suprisingly, the "Tiger 2 in the ball pit" scene with about 600 meshes is significantly slower at 10ms.
+
+The stones on the floor are not present in the scene geometry but only created with Parallax Occlusion Mapping.
