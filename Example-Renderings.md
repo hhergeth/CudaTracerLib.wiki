@@ -1,5 +1,17 @@
 # Example Renderings
 
+## Production Scenes
+
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadLivingRoom_20151230_121053_BDPT.jpg" width="800">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLivingRoom_20151230_121053_BDPT.jpg)
+
+The living room scene is a standard Corona scene which exhibits friendly lighting conditions.
+Rendering time on a GTX 680 : 2 hours. The lighting setup was not completely reconstructed because Corona uses a proprietary sun light. 
+
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadHouse_20151230_104655_BDPT.jpg" width="600">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadHouse_20151230_104655_BDPT.jpg)
+
+An example where the lighting is more difficult with many indirect paths and many highly glossy materials like the metals or the leather.
+Rendering time here about 20 minutes.
+
 ## Traditional Global Illumination
 
 All images below were rendered on a Nvidia GTX 680 in about 3-5 minutes unless otherwise noted.
