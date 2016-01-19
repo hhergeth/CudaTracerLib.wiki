@@ -15,7 +15,7 @@ This library tries to place itself somewhere between Mitsuba and Brigade, and it
 
 All of these features are definitely possible in CUDA, although performance has to be monitored. There was no request for these complex materials up to now, so this was not actively worked on.
 
-There are however some small features which are of less importance in Mitsuba:
+There are however some small features not available in Mitsuba (and partly of no interest):
 
 - Adaptive Progressive Photon Mapping
 - The main 3 volumetric estimators from *A Comprehensive Theory of Volumetric Radiance Estimation using Photon Points and Beams*
@@ -26,5 +26,6 @@ There are however some small features which are of less importance in Mitsuba:
 
 ### Note
 
-Personal note from the author: I started this project with very limited knowledge of C++ in general and particularly no knowledge of the stl. Because of this, there are definitely parts of the code which should not have been written this way. I am constantly trying to get rid of these legacy issues! The same applies to the git history; the first two years I was misusing the system (sparse commits with tons of changes).
-Please see the wiki for further issues and comments on the code.
+Personal note from the author: I started this project with very limited knowledge of C++ in general and particularly no knowledge of the stl. The same applies to the git history; for a long time there are only sparse commits with multiple independent changes.
+
+It is also significant to note that this project started when CUDA 4.0 was the current release. At this time there was no support for *c++11* in Visual C++ nor in CUDA device code. After this was added in CUDA 7.0 all new code makes use of these features. Therefore there is old, fully functional, *c++03* code in the same project as *c++11* code.
