@@ -3,13 +3,15 @@
 This project started first and foremost as a learning experience. Secondly it is a study of a GPU implementation of a research oriented ray tracing framework in which new algorithms could be developed. The focus on the GPU was chosen due to the fact that commonly a significant amount of time is spent waiting for rendering results while all the power a GPU has to offer is left unused. Thus the goal is to make this power available without having to focus too much on low level optimizations.
 
 ### Comparison to Mitsuba and Brigade
-Mitsuba (as PBRT before) is probably the most commonly known realistic renderer geared towards research application.  It can be easily extended with nearly any custom integrator, and especially the Path classes are of great convenience for Metropolis Light Transport algorithms. This library has no intention of competing with Mitsuba in this research area. It is much harder to do memory management on the device and therefore no Metropolis Light Transport algorithm is implemented here. Mitsuba is also easier to debug and simply has the larger and better documented codebase.
+Mitsuba (as PBRT before) is probably the most commonly known realistic renderer geared towards research application.  It can be easily extended with nearly any custom integrator, and especially the Path classes are of great convenience for Metropolis Light Transport algorithms. This library has no intention of competing with Mitsuba in this research area. It is much harder to do memory management on the device and therefore no [Metropolis Light Transport ](https://www.wikiwand.com/en/Metropolis_light_transport) algorithm is implemented here. Mitsuba is also easier to debug and simply has the larger and better documented codebase.
 
 On the other end of the spectrum is Brigade, the hope of true real-time ray tracing. Without having any insight into the code, I assume their focus lies more on the optimization aspect, not on a general approach to realistic image synthesis. For further discussion of the real-time aspects of this library please see the appropriate wiki page.
 
-This library tries to place itself somewhere between Mitsuba and Brigade, and it uses the best of both worlds. Please note that using the GPU implies some limitations not expected:
+This library tries to place itself somewhere between Mitsuba and Brigade, and it uses the best of both worlds. It is capable of displaying real time ray/path traced preview images while at the same time it can be easily extended with any other ray tracing based rendering algorithm.
 
-- No `recursive` bsdfs. There are however some bsdf types like `coating` and `blend` which can use only SOME of the other bsdfs, specifically all those defined in BSDF_SIMPLE.h.
+ Please note that using the GPU implies some limitations not expected:
+
+- No `recursive` [bsdfs](http://www.wikiwand.com/en/Bidirectional_scattering_distribution_function). There are however some bsdf types like `coating` and `blend` which can use only SOME of the other bsdfs, specifically all those defined in BSDF_SIMPLE.h.
 - No `recursive` textures. It is not possible to combine textures in mathematical functions to create complex appearances.
 - No support for samplers. Only standard random number generators are used leading to unfavourable noise reduction.
 
