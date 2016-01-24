@@ -25,7 +25,7 @@ CreateAggregate<Sensor>(PerspectiveSensor(fov))
 Here the template argument specifies the base class of the type we would like to construct.
 
 ### Initialization
-On the host one needs to initialize/deinitialize the static parts of the library. e.g. FreeImage, in the following way:
+On the host one needs to initialize/deinitialize the static parts of the library (FreeImage, SpectrumHelper and RoughTransmittanceManager), in the following way:
 ```c++
 InitializeCuda4Tracer("path to ior/microfacet folder");
 ...
@@ -36,7 +36,7 @@ Creating a scene is done like this:
 Sensor camera = CreateAggregate<Sensor>(PerspectiveSensor(width, height, fov));
 DynamicScene scene(&camera, SceneInitData::CreateForScene(10, 10, 1000), &fManager);
 ```
-There are other parts of the library which do not need a scene object but still the static initialization!
+There are some parts of the library which do not need a scene object but still need the static initialization!
 The `SceneInitData` object describes the size of the scene about to be created, so enough storage is allocated on the GPU. The pointer to `fManager` is an object which implements `IFileManager` telling the scene where to store temporary compiled mesh objects and textures.
 
 ## Extending the library
@@ -80,8 +80,8 @@ A complete example of how to use the library can be found in the wiki.
 # Issues and Notes
 
 Here are some notes about the code and its issues:
-- [Here](http://stackoverflow.com/a/21472159/1715849) it is stated that CUDA does not allow to use _an object of a class derived from virtual base classes_ in a device function. This has probably to do with the memory layout of objects with virtual functions. This library currently operates on the assumption that doing so is acceptable as long as no virtual functions are used. It will take a considerable amount of time to correctly solve this problem. [Side note: when using multiple inheritance this will no longer work, due to mismatching host/device class layouts]
-- `size_t` vs `unsigned int`: In some places `size_t` is used while in others `unsigned int` is used. This mistake was made at the start of the project, but is actually harder to fix than one might assume because of performance considerations for the GPU.
-- Memory management is not done consistently. While CUDA_FREE provides some debug info on where the memory is kept, it would have been wiser to use some memory classes to keep track of copies of the same data on the host and device.
+- [Here](http://stackoverflow.com/a/21472159/1715849) it is stated that CUDA does not allow using _an object of a class derived from virtual base classes_ in a device function. This has probably to do with the memory layout of objects with virtual functions. This library currently operates on the assumption that doing so is acceptable as long as no virtual functions are used. It will take a considerable amount of time to correctly solve this problem. [Side note: when using multiple inheritance this will no longer work, due to mismatching host/device class layouts]
+- `size_t` vs `unsigned int`: In some places `size_t` is used while in others `unsigned int` is used. Optimally on the host only `size_t` should be used and `unsigned int` on the device to reduce register pressure. This design was not completely implemented and in some places the host side is working with `unsigned ints`.
+- Memory management is not done consistently. While CUDA_FREE provides some debug info on where the memory is kept, it would have been wiser to use some memory classes to keep track of copies of the same data on the host and the device.
 - The Buffer module is not `const` correct, there is no notion of `const` iterators and all methods return normal references.
 - Constructors are commonly ignored, e.g. the buffer classes use `malloc` instead of `new` to avoid making guarantees about using the constructor. The problem here is that due to technical necessities CUDA does not allow constructors on symbolic variables which are used extensively.
