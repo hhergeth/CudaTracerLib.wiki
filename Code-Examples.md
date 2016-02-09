@@ -126,7 +126,7 @@ protected:
 
 Implement the following in a ``*.cu`` file to use CUDA:
 ``` c++
-CUDA_FUNC_IN Spectrum ComputePixel(const Ray& r, CudaRNG& rng)
+CUDA_FUNC_IN Spectrum ComputePixel(const NormalizedT<Ray>& r, CudaRNG& rng)
 {
 	//trace a ray through the scene, this is the actual heavy weight operation
 	auto prim_res = traceRay(r);
@@ -163,7 +163,7 @@ CUDA_GLOBAL void pathKernel(unsigned int w, unsigned int h, unsigned int xoff, u
 	CudaRNG rng = g_RNGData();
 	if (pixel.x < w && pixel.y < h)
 	{
-		Ray r;
+		NormalizedT<Ray> r;
 		//the position of the pixel to sample a ray for
 		auto pixelPos = Vec2f(pixel.x, pixel.y) + rng.randomFloat2();
 		//the last parameter is used for sampling an outgoing direction, if necessary
@@ -192,7 +192,7 @@ void ExampleTracer::Debug(Image* I, const Vec2i& pixel)
 	k_INITIALIZE(m_pScene, g_sRngs);
 	//nearly all functions can be used as on the device
 	CudaRNG rng = g_RNGData();
-	Ray r;
+	NormalizedT<Ray> r;
 	auto pixelPos = Vec2f(pixel.x, pixel.y) + rng.randomFloat2();
 	Spectrum imp = g_SceneData.sampleSensorRay(r, pixelPos, rng.randomFloat2());
 	ComputePixel(r, rng);
