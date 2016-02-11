@@ -1,3 +1,5 @@
+The code for this example is also contained in the windows dependencies as a project.
+
 ## Host Example
 
 Initializing the library and creating a scene is done like this:
