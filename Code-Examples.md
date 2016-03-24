@@ -120,15 +120,15 @@ public:
 	{
 
 	}
-	void Debug(Image* I, const Vec2i& p);
 protected:
+	void DebugInternal(Image* I, const Vec2i& p);
 	virtual void RenderBlock(Image* I, int x, int y, int blockW, int blockH);
 };
 ```
 
 Implement the following in a ``*.cu`` file to use CUDA:
 ``` c++
-CUDA_FUNC_IN Spectrum ComputePixel(const NormalizedT<Ray>& r, CudaRNG& rng)
+CUDA_FUNC_IN Spectrum ComputePixel(const NormalizedT<Ray>& r, Sampler& rng)
 {
 	//trace a ray through the scene, this is the actual heavy weight operation
 	auto prim_res = traceRay(r);
@@ -162,7 +162,7 @@ CUDA_GLOBAL void pathKernel(unsigned int w, unsigned int h, unsigned int xoff, u
 	//for tracer using the block sampler this will give the pixel position of this CUDA thread
 	Vec2i pixel = TracerBase::getPixelPos(xoff, yoff);
 	//get a rng object for random numbers on the device
-	CudaRNG rng = g_RNGData();
+	auto rng = g_SamplerData();
 	if (pixel.x < w && pixel.y < h)
 	{
 		NormalizedT<Ray> r;
@@ -175,7 +175,7 @@ CUDA_GLOBAL void pathKernel(unsigned int w, unsigned int h, unsigned int xoff, u
 		img.Add(pixel.x, pixel.y, col);
 	}
 	//return the rng object to store on the heap so it can be used in the next pass 
-	g_RNGData(rng);
+	g_SamplerData(rng);
 }
 
 void ExampleTracer::RenderBlock(Image* I, int x, int y, int blockW, int blockH)
@@ -187,13 +187,10 @@ void ExampleTracer::RenderBlock(Image* I, int x, int y, int blockW, int blockH)
 
 Splitting the code into multiple functions like this enables one to do simple debugging:
 ``` c++
-void ExampleTracer::Debug(Image* I, const Vec2i& pixel)
+void ExampleTracer::DebugInternal(Image* I, const Vec2i& pixel)
 {
-	//initialize the scene and random buffer object on the device/host
-	//for the real rendering above this is done for us
-	k_INITIALIZE(m_pScene, g_sRngs);
 	//nearly all functions can be used as on the device
-	CudaRNG rng = g_RNGData();
+	auto rng = g_SamplerData();
 	NormalizedT<Ray> r;
 	auto pixelPos = Vec2f(pixel.x, pixel.y) + rng.randomFloat2();
 	Spectrum imp = g_SceneData.sampleSensorRay(r, pixelPos, rng.randomFloat2());
