@@ -45,9 +45,8 @@ The `SceneInitData` object describes the size of the scene about to be created, 
 ### Tracing some rays!
 Before tracing any rays the kernel module has to be initialized with:
 ```c++
-void k_INITIALIZE(DynamicScene* a_Scene, const CudaRNGBuffer& a_RngBuf);
+void UpdateKernel(DynamicScene* a_Scene);
 ```
-The second parameter is a reference to a buffer of random number generators,  TracerBase provides one for convenience.
 Now ``traceRay`` can be used to trace rays through the scene and obtain TraceResults. The  diagram above shows what can be done with such a result. DifferentialGeometry describes the geometry at the intersection, and BSDFSamplingRecord is necessary to sample `BSDF` objects. Doing algorithmic development the class ``KernelDynamicScene`` is helpful, it provides  all sampling strategies which commonly occur during Monte Carlo ray tracing.
 
 ### Custom Integrators
@@ -69,7 +68,7 @@ virtual void DoRender(Image* I);
 and sample all pixels.
 In these methods you can either use the GPU to compute pixel samples by launching CUDA kernels or use the CPU. Due to the design it is possible to make large parts of the code independent of whether it is run on the device or host. This will help during debugging as you can just implement
 ```c++
-void Debug(Image* I, const Vec2i& p);
+void DebugInternal(Image* I, const Vec2i& p);
 ```
 and use the host debugger to figure out what is going on.
 
