@@ -4,7 +4,7 @@
 
 [<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLivingRoom_20160209_011814_BDPT.jpg" width="800">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLivingRoom_20160209_011814_BDPT.jpg)
 
-The living room scene is a standard Corona scene which exhibits friendly lighting conditions.
+The living room scene is a standard Corona scene(courtesy of the original author Ludvik Koutny!) which exhibits friendly lighting conditions.
 Rendering time on a GTX 680 was one hour. The lighting setup was not completely reconstructed because Corona uses a proprietary sun light. 
 
 [<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadHouse_20151230_104655_BDPT.jpg" width="600">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadHouse_20151230_104655_BDPT.jpg)
