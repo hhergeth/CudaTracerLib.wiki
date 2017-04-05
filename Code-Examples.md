@@ -70,19 +70,18 @@ Lastly, a tracer needs to be constructed for rendering images:
 	Image outImage(width, height);
 
 	//Here the tracer from the device example is used
-	ExampleTracer tracer;
+	PhotonTracer tracer;
 	//initialize the tracer object with the output size and scene
 	tracer.Resize(width, height);
 	tracer.InitializeScene(&scene);
 	//construct/update the scene BVH and copy data to the device
 	scene.UpdateScene();
-	//locks the output texture if necessary
-	outImage.StartRendering();
 	//do the actual rendering
 	for (int i = 0; i < NPasses; i++)
 		tracer.DoPass(&outImage, !i);
-	//unlock device textures
-	outImage.EndRendering();
+
+	//apply a simple box filter to the image
+	applyImagePipeline(tracer, outImage, CreateAggregate<Filter>(BoxFilter()));
 
 	//write the resulting image to a file with an exif comment
 	outImage.WriteDisplayImage("result.jpg", "");
@@ -111,6 +110,9 @@ public:
 
 ## Device Example
 
+![#f03c15](https://placehold.it/15/f03c15/000000?text=+) **No longer possible due to changes in CUDA 8.0**
+Sadly it is currently not possible to implement custom tracers in separate projects on windows. This is but a slight inconvenience because now they have to be implemented in the library itself.  
+
 As discussed a simple tracer only needs to override RenderBlock like this:
 ``` c++
 class ExampleTracer : public Tracer<true, true>
@@ -134,19 +136,19 @@ CUDA_FUNC_IN Spectrum ComputePixel(const NormalizedT<Ray>& r, Sampler& rng)
 	auto prim_res = traceRay(r);
 	if (!prim_res.hasHit())
 		return 0.0f;
+
 	//stores info about the intersection, like normal, pixel derivatives and uv coordinates
-	DifferentialGeometry dg;
-	BSDFSamplingRecord bRec(dg);
+	BSDFSamplingRecord bRec;
 	//computes the intersection data and does normal/height (POM) sampling
-	prim_res.getBsdfSample(r, bRec, ETransportMode::ERadiance, &rng);
+	prim_res.getBsdfSample(r, bRec, ETransportMode::ERadiance);
 
 	const int NSamples = 4;
 	float acc_dist = 0, acc_weight = 0;
 	for (int i = 0; i < NSamples; i++)
 	{
 		//samples an outgoing direction, returning f/pdf as in mitsuba
-		prim_res.getMat().bsdf.sample(bRec, rng.randomFloat2()).average();
-		auto res = traceRay(Ray(dg.P, bRec.getOutgoing()));
+		prim_res.getMat().bsdf.sample(bRec, rng.randomFloat2()).avg();
+		auto res = traceRay(Ray(bRec.dg.P, bRec.getOutgoing()));
 		if (res.hasHit())
 		{
 			//compute an average, relative occlusion distance
@@ -154,15 +156,15 @@ CUDA_FUNC_IN Spectrum ComputePixel(const NormalizedT<Ray>& r, Sampler& rng)
 			acc_weight += 1;
 		}
 	}
-	return acc_dist / acc_weight;
+	return acc_dist / acc_weight * 0.5f;
 }
 
-CUDA_GLOBAL void pathKernel(unsigned int w, unsigned int h, unsigned int xoff, unsigned int yoff, BlockSampleImage img)
+CUDA_GLOBAL void pathKernel(unsigned int w, unsigned int h, unsigned int xoff, unsigned int yoff, Image img)
 {
 	//for tracer using the block sampler this will give the pixel position of this CUDA thread
 	Vec2i pixel = TracerBase::getPixelPos(xoff, yoff);
 	//get a rng object for random numbers on the device
-	auto rng = g_SamplerData();
+	auto rng = g_SamplerData(TracerBase::getPixelIndex(xoff, yoff, w, h));
 	if (pixel.x < w && pixel.y < h)
 	{
 		NormalizedT<Ray> r;
@@ -172,16 +174,13 @@ CUDA_GLOBAL void pathKernel(unsigned int w, unsigned int h, unsigned int xoff, u
 		Spectrum imp = g_SceneData.sampleSensorRay(r, pixelPos, rng.randomFloat2());
 		Spectrum col = imp * ComputePixel(r, rng);
 		//adds the result to the output image
-		img.Add(pixel.x, pixel.y, col);
+		img.AddSample(pixel.x, pixel.y, col);
 	}
-	//return the rng object to store on the heap so it can be used in the next pass 
-	g_SamplerData(rng);
 }
 
 void ExampleTracer::RenderBlock(Image* I, int x, int y, int blockW, int blockH)
 {
-	//launch a CUDA kernel
-	pathKernel << <BLOCK_SAMPLER_LAUNCH_CONFIG >> > (w, h, x, y, m_pBlockSampler->getBlockImage());
+	pathKernel << <BLOCK_SAMPLER_LAUNCH_CONFIG >> > (w, h, x, y, *I);
 }
 ```
 
@@ -190,9 +189,9 @@ Splitting the code into multiple functions like this enables one to do simple de
 void ExampleTracer::DebugInternal(Image* I, const Vec2i& pixel)
 {
 	//nearly all functions can be used as on the device
-	auto rng = g_SamplerData();
+	auto rng = g_SamplerData(pixel.y * I->getWidth() + pixel.x);
 	NormalizedT<Ray> r;
-	auto pixelPos = Vec2f(pixel.x, pixel.y) + rng.randomFloat2();
+	auto pixelPos = Vec2f((float)pixel.x, (float)pixel.y) + rng.randomFloat2();
 	Spectrum imp = g_SceneData.sampleSensorRay(r, pixelPos, rng.randomFloat2());
 	ComputePixel(r, rng);
 }
