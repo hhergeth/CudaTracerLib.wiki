@@ -5,12 +5,12 @@
 
 The general layout of the source code is based on the following directories:
 
-- `ROOT`: CUDA memory manager, base classes for pseudo virtual classes in CUDA
 - `Math`: Linear algebra math classes as well as sampling functions and function integrators
-- `Base`: General purpose classes like timing, fixed size strings, high performance file streams and random number generators
-- `Engine`: BSDFs, Emitters, Sensors, Image filters, Textures and all other basic components a rendering algorithm needs
-- `Kernel`: Ray tracing operations, buffer management on CPU and GPU
+- `Base`: General purpose classes like timing, fixed size strings, high performance file streams and random number generators. CUDA memory manager, base classes for pseudo virtual classes in CUDA
+- `Engine`:  All basic components a rendering algorithm needs such as a Scene, texture and mesh loading.
+- `Kernel`: Ray tracing operations, buffer management on CPU and GPU, the ImagePipeline to tonemap and filter accumulated images and also all PixelDebugVisualizers to output debug information on pixels.
 - `Integrators`: All rendering algorithms, some ported to "Wavefront Path Tracing" for efficiency on the GPU
+- `SceneTypes`: BSDFs, Emitters, Sensors, Image filters, Textures all polymorphic types present in a Monte Carlo based Path Tracing library.
 
 
 #### Prefix
@@ -72,9 +72,11 @@ void DebugInternal(Image* I, const Vec2i& p);
 ```
 and use the host debugger to figure out what is going on.
 
-Note of caution: On Windows one must link against **ALL** separate `*.cu.obj` object files from the original library. Without doing that, the CUDA linker will not be able to link device functions.
-
 A complete example of how to use the library can be found in the wiki.
+
+![#f03c15](https://placehold.it/15/f03c15/000000?text=+) **No longer possible due to changes in CUDA 8.0**
+
+Note of caution: On Windows one must link against **ALL** separate `*.cu.obj` object files from the original library. Without doing that, the CUDA linker will not be able to link device functions.
 
 # Issues and Notes
 
