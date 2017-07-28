@@ -2,21 +2,40 @@
 
 ## Production Scenes
 
-[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLivingRoom_20160209_011814_BDPT.jpg" width="800">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLivingRoom_20160209_011814_BDPT.jpg)
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadKitchen_20170627_071007_WavefrontPath.jpg" width="1000">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadKitchen_20170627_071007_WavefrontPath.jpg)
+
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadDiningRoom_20170628_040009_PPPM.jpg" width="1000">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadDiningRoom_20170628_040009_PPPM.jpg)
+
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadCoffee_20170630_124125_WavefrontPath.jpg" height="666">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadCoffee_20170630_124125_WavefrontPath.png) |  [<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadStaircase_20170630_011152_WavefrontPath.jpg" height="666">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadStaircase_20170630_011152_WavefrontPath.jpg)
+
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadCar2_20170629_061241_WavefrontPath.jpg" width="1000">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadCar2_20170629_061241_WavefrontPath.jpg)
+
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadCar_20170629_062116_WavefrontPath.jpg" width="1000">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadCar_20170629_062116_WavefrontPath.jpg)
+
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadLamp_20170630_123016_WavefrontPath.jpg" height="484">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLamp_20170630_123016_WavefrontPath.png) |  [<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadStaircase2_20170630_012407_WavefrontPath.jpg" height="483">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadStaircase2_20170630_012407_WavefrontPath.jpg)
+
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLivingroom_20170630_020113_WavefrontPath.jpg" width="1000">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLivingroom_20170630_020113_WavefrontPath.jpg)
+
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLivingroom2_20170630_022308_WavefrontPath.jpg" width="1000">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLivingroom2_20170630_022308_WavefrontPath.jpg)
+
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLivingroom3_20170628_050451_WavefrontPath.jpg" width="1000">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLivingroom3_20170628_050451_WavefrontPath.jpg)
+
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadGlassOfWater_20170627_041128_WavefrontPath.jpg" width="1000">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadGlassOfWater_20170627_041128_WavefrontPath.jpg)
+
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadSpaceship_20170630_125553_WavefrontPath.jpg" width="1000">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadSpaceship_20170630_125553_WavefrontPath.jpg)
+
+I would like to thank [Benedikt Bitterli](https://benedikt-bitterli.me/resources/) and the original artists for all of the above scenes!
+
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLivingRoom_20160209_011814_BDPT.jpg" width="1000">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLivingRoom_20160209_011814_BDPT.jpg)
 
 The living room scene is a standard Corona scene(courtesy of the original author Ludvik Koutny!) which exhibits friendly lighting conditions.
 Rendering time on a GTX 680 was one hour. The lighting setup was not completely reconstructed because Corona uses a proprietary sun light. 
 
-[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadHouse_20151230_104655_BDPT.jpg" width="600">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadHouse_20151230_104655_BDPT.jpg)
-
-An example where the lighting is more difficult with many indirect paths and many highly glossy materials like the metals or the leather.
-Rendering time here about 20 minutes.
-
-## Traditional Global Illumination
+## Standard Global Illumination Scenes
 
 All images below were rendered on a Nvidia GTX 680 in about 3-5 minutes unless otherwise noted.
 
-[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadBox_20150716_080109_PPPM.jpg" width="800">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadBox_20150716_080109_PPPM.png)
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadBox_20150716_080109_PPPM.jpg" width="1000">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadBox_20150716_080109_PPPM.png)
 
 The ``Box`` scene by ``Toshiya Hachisuka`` with participating media rendered using **PPPM**. The sharp volume edges were only visible after about 90 minutes of rendering.
 
