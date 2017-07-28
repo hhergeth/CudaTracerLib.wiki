@@ -6,13 +6,13 @@
 
 [<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadDiningRoom_20170628_040009_PPPM.jpg" width="1000">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadDiningRoom_20170628_040009_PPPM.jpg)
 
-[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadCoffee_20170630_124125_WavefrontPath.jpg" height="472">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadCoffee_20170630_124125_WavefrontPath.png) |  [<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadStaircase_20170630_011152_WavefrontPath.jpg" height="472">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadStaircase_20170630_011152_WavefrontPath.jpg)
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadCoffee_20170630_124125_WavefrontPath.jpg" height="472">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadCoffee_20170630_124125_WavefrontPath.jpg) |  [<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadStaircase_20170630_011152_WavefrontPath.jpg" height="472">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadStaircase_20170630_011152_WavefrontPath.jpg)
 
 [<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadCar2_20170629_061241_WavefrontPath.jpg" width="1000">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadCar2_20170629_061241_WavefrontPath.jpg)
 
 [<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadCar_20170629_062116_WavefrontPath.jpg" width="1000">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadCar_20170629_062116_WavefrontPath.jpg)
 
-[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadLamp_20170630_123016_WavefrontPath.jpg" height="345">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLamp_20170630_123016_WavefrontPath.png) |  [<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadStaircase2_20170630_012407_WavefrontPath.jpg" height="345">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadStaircase2_20170630_012407_WavefrontPath.jpg)
+[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadLamp_20170630_123016_WavefrontPath.jpg" height="340">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLamp_20170630_123016_WavefrontPath.jpg) |  [<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/loadStaircase2_20170630_012407_WavefrontPath.jpg" height="340">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadStaircase2_20170630_012407_WavefrontPath.jpg)
 
 [<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLivingroom_20170630_020113_WavefrontPath.jpg" width="1000">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/loadLivingroom_20170630_020113_WavefrontPath.jpg)
 
