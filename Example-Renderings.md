@@ -12,7 +12,7 @@
 
 [<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadCar_20170629_062116_WavefrontPath.jpg?raw=true" width="800">]()
 
-[<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadLamp_20170630_123016_WavefrontPath.jpg?raw=true" width="350">]() |  [<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadStaircase2_20170630_012407_WavefrontPath.jpg?raw=true" width="350">]()
+[<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadLamp_20170630_123016_WavefrontPath.jpg?raw=true" width="330">]() [<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadStaircase2_20170630_012407_WavefrontPath.jpg?raw=true" width="330">]()
 
 [<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadLivingroom_20170630_020113_WavefrontPath.jpg?raw=true" width="800">]()
 
