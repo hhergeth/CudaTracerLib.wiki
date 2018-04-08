@@ -11,7 +11,7 @@ The CudaTracerLib tries to place itself somewhere between Mitsuba and Brigade, a
 
  Please note that using the GPU implies some limitations not expected:
 
-- No `recursive` [bsdfs](http://www.wikiwand.com/en/Bidirectional_scattering_distribution_function). There are however some bsdf types like `coating` and `blend` which can use only SOME of the other bsdfs, specifically all those defined in BSDF_SIMPLE.h.
+- No `recursive` bsdfs. There are however some bsdf types like `coating` and `blend` which can use only SOME of the other bsdfs, specifically all those defined in BSDF_SIMPLE.h.
 - No `recursive` textures. It is not possible to combine textures in mathematical functions to create complex appearances.
 - No support for samplers. Commonly samplers using techniques like _stratified sampling_ or _Sobol sequences_ can reduce the noise in rendered images quite drastically. Currently there is no such sampler implemented and only random number generators are used leading to unfavourable noise reduction.
 
