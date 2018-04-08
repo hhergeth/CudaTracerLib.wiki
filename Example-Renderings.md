@@ -6,13 +6,13 @@
 
 [<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadDiningRoom_20170628_040009_PPPM.jpg?raw=true" width="800">]()
 
-[<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadCoffee_20170630_124125_WavefrontPath.jpg?raw=true" width="395">]() |  [<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadStaircase_20170630_011152_WavefrontPath.jpg?raw=true" width="395">]()
+[<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadCoffee_20170630_124125_WavefrontPath.jpg?raw=true" width="390">]() |  [<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadStaircase_20170630_011152_WavefrontPath.jpg?raw=true" width="390">]()
 
 [<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadCar2_20170629_061241_WavefrontPath.jpg?raw=true" width="800">]()
 
 [<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadCar_20170629_062116_WavefrontPath.jpg?raw=true" width="800">]()
 
-[<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadLamp_20170630_123016_WavefrontPath.jpg?raw=true" width="395">]() |  [<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadStaircase2_20170630_012407_WavefrontPath.jpg?raw=true" width="395">]()
+[<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadLamp_20170630_123016_WavefrontPath.jpg?raw=true" width="390">]() |  [<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadStaircase2_20170630_012407_WavefrontPath.jpg?raw=true" width="390">]()
 
 [<img src="/hhergeth/CudaTracerLib/raw/master/docs/images/loadLivingroom_20170630_020113_WavefrontPath.jpg?raw=true" width="800">]()
 
