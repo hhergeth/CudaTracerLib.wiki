@@ -1,7 +1,7 @@
 # Developer Information
 
 ## Using the library
-![alt text](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/HostLayout-page-001.jpg "Host Side Class Overview")
+![](/hhergeth/CudaTracerLib/raw/master/docs/images/HostLayout-page-001.jpg?raw=true "Host Side Class Overview")
 
 The general layout of the source code is based on the following directories:
 
@@ -40,7 +40,7 @@ There are some parts of the library which do not need a scene object but still n
 The `SceneInitData` object describes the size of the scene about to be created, so enough storage is allocated on the GPU. The pointer to `fManager` is an object which implements `IFileManager` telling the scene where to store temporary compiled mesh objects and textures.
 
 ## Extending the library
-![alt text](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/DeviceLayout-page-001.jpg "Device Side Class Overview")
+![](/hhergeth/CudaTracerLib/raw/master/docs/images/DeviceLayout-page-001.jpg?raw=true "Host Side Class Overview")
 
 ### Tracing some rays!
 Before tracing any rays the kernel module has to be initialized with:
