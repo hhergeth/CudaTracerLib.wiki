@@ -2,22 +2,23 @@
 
 A list of comparisons between different algorithms or progressive renderings highlighting the fast convergence.
 ___
-[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/combinedFinished.jpg" width="1080">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/combinedFinished.png)  
+
+![](/hhergeth/CudaTracerLib/raw/master/docs/images/combinedFinished.jpg?raw=true)
 *Probabilistic Progressive Photon Mapping*
 
 
 ## Sponza
 
-[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/combinedFinished_ppm_sponza.jpg" width="1080">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/combinedFinished_ppm_sponza.png)  
+![](/hhergeth/CudaTracerLib/raw/master/docs/images/combinedFinished_ppm_sponza.jpg)
 *Probabilistic Progressive Photon Mapping*
 
-[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/combinedFinished_wpt_sponza.jpg" width="1080">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/combinedFinished_wpt_sponza.png) 
+![](/hhergeth/CudaTracerLib/raw/master/docs/images/combinedFinished_wpt_sponza.jpg)
 *Wavefront Path Tracing*
 
 ## House
 
-[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/combinedFinished_ppm.jpg" width="1080">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/combinedFinished_ppm.png)  
+![](/hhergeth/CudaTracerLib/raw/master/docs/images/combinedFinished_ppm.jpg) 
 *Probabilistic Progressive Photon Mapping*
 
-[<img src="http://hhergeth.markab.uberspace.de/Git-Wiki-Files/thumbnails/combinedFinished_bdpt.jpg" width="1080">](http://hhergeth.markab.uberspace.de/Git-Wiki-Files/combinedFinished_bdpt.png) 
+![](/hhergeth/CudaTracerLib/raw/master/docs/images/combinedFinished_bdpt.jpg)
 *Bidirectional Path Tracing*
